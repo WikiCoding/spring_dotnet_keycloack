@@ -1,0 +1,20 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: spring_keycloack_auth
+  security:
+    oauth2:
+      client:
+        registration:
+          keycloak:
+            client-id: my-java-app
+            client-secret: WSULvSuw7QnPZWxqdOTbqWAYhtmPNR8n
+            scope: openid,profile,email
+        provider:
+          keycloak:
+            issuer-uri: http://localhost:8080/realms/myrealm
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/myrealm
